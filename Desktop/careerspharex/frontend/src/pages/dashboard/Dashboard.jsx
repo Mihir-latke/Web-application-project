@@ -1,113 +1,133 @@
-import { useAuth } from '../../context/AuthContext'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
+import * as appService from '../../services/applicationService'
+import * as jobService from '../../services/jobService'
 import './Dashboard.css'
 
-// Placeholder data — replace with calls to recommendationService,
-// skillGapService, roadmapService, applicationService, interviewService.
-const CAREER_MATCHES = [
-  { name: 'Backend Engineer', match: 84 },
-  { name: 'Data Analyst', match: 71 },
-  { name: 'Product Manager', match: 63 },
-]
-
-const SKILL_GAPS = [
-  { skill: 'System Design', status: 'Needs improvement' },
-  { skill: 'SQL', status: 'Completed' },
-  { skill: 'Docker', status: 'Missing' },
-]
-
-const ROADMAP_STEPS = [
-  { title: 'Foundations of Java', done: true },
-  { title: 'Spring Boot APIs', done: true },
-  { title: 'System design basics', done: false },
+const TIPS = [
+  "Sunday prep: Research one company you'd love to work for.",
+  "Monday momentum: Apply to at least 3 roles today.",
+  "Tuesday tip: Update your resume with quantifiable achievements.",
+  "Wednesday wisdom: Reach out to a recruiter or connection on LinkedIn.",
+  "Thursday thoughts: Practice the STAR method for behavioral interviews.",
+  "Friday focus: Follow up on any pending job applications.",
+  "Saturday skill-up: Spend 30 minutes learning a new technical concept."
 ]
 
 export default function Dashboard() {
-  const { user } = useAuth()
+  const { user, token } = useAuth()
+  const [stats, setStats] = useState({ apps: 0, saved: 0 })
+  const [recentApps, setRecentApps] = useState([])
+  const [loading, setLoading] = useState(true)
+  const tip = TIPS[new Date().getDay()]
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const [appsData, savedData] = await Promise.all([
+          appService.getMyApplications(token),
+          jobService.getSavedJobs(token)
+        ])
+        
+        const allApps = appsData || []
+        setStats({ apps: allApps.length, saved: (savedData || []).length })
+        setRecentApps(allApps.slice(0, 3)) // Show top 3 recent
+      } catch (err) {
+        console.error("Failed to load dashboard data", err)
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadData()
+  }, [token])
 
   return (
-    <div className="dash-grid">
-      <section className="card dash-welcome">
-        <span className="eyebrow">Your route today</span>
-        <h1 className="card-headline">
-          {user?.name ? `Good to see you, ${user.name.split(' ')[0]}.` : 'Good to see you.'}
-        </h1>
-        <p>
-          Your profile is charted, your top matched role is trending upward, and one roadmap
-          milestone is ready to complete. Keep going.
-        </p>
-        <div style={{ display: 'flex', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
-          <Link to="/skills" className="btn btn-primary">Add skills</Link>
-          <Link to="/profile" className="btn btn-ghost">Complete profile</Link>
-        </div>
-      </section>
+    <div className="dash-page">
+      <header className="dash-header">
+        <h1 className="dash-title">Welcome back, {user?.name?.split(' ')[0] || 'User'} 👋</h1>
+        <p className="dash-date">{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+      </header>
 
-      <section className="card dash-progress">
-        <div className="dash-card-title">Profile completeness</div>
-        <div className="stat-row">
-          <span className="stat-number">72%</span>
-          <span className="stat-label">charted</span>
-        </div>
-        <div className="progress-track">
-          <div className="progress-fill" style={{ width: '72%' }} />
-        </div>
-        <p style={{ margin: 0, fontSize: 'var(--fs-caption)' }}>
-          Add your experience and certifications to improve recommendations.
-        </p>
-      </section>
-
-      <section className="card dash-match">
-        <div className="dash-card-title">Career matches</div>
-        {CAREER_MATCHES.map((c) => (
-          <div className="match-item" key={c.name}>
-            <span>{c.name}</span>
-            <span className="match-pct">{c.match}%</span>
+      <div className="dash-grid">
+        {/* Main Stats */}
+        <div className="dash-stats">
+          <div className="stat-card">
+            <div className="stat-icon">📄</div>
+            <div className="stat-value">{stats.apps}</div>
+            <div className="stat-label">Applications Sent</div>
           </div>
-        ))}
-      </section>
-
-      <section className="card dash-gap">
-        <div className="dash-card-title">Skill gaps</div>
-        {SKILL_GAPS.map((g) => (
-          <div className="match-item" key={g.skill}>
-            <span>{g.skill}</span>
-            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--color-ink-faint)' }}>{g.status}</span>
+          <div className="stat-card">
+            <div className="stat-icon">⭐</div>
+            <div className="stat-value">{stats.saved}</div>
+            <div className="stat-label">Saved Jobs</div>
           </div>
-        ))}
-      </section>
+        </div>
 
-      <section className="card dash-roadmap">
-        <div className="dash-card-title">Learning roadmap</div>
-        {ROADMAP_STEPS.map((s) => (
-          <div className="roadmap-step" key={s.title}>
-            <span className={`waypoint-dot ${s.done ? 'is-complete' : 'is-pending'}`} />
-            <span>{s.title}</span>
+        {/* Tip of the day */}
+        <div className="tip-card card">
+          <div className="tip-icon">💡</div>
+          <div>
+            <h3 className="tip-title">Tip of the Day</h3>
+            <p className="tip-text">{tip}</p>
           </div>
-        ))}
-      </section>
+        </div>
+      </div>
 
-      <section className="card dash-apps">
-        <div className="dash-card-title">Application stats</div>
-        <div className="stat-row">
-          <span className="stat-number">12</span>
-          <span className="stat-label">applications sent</span>
+      <div className="dash-lower-grid">
+        {/* Recent Applications */}
+        <div className="dash-section card">
+          <div className="dash-section-header">
+            <h2 className="dash-section-title">Recent Applications</h2>
+            <Link to="/applications" className="dash-section-link">View all</Link>
+          </div>
+          
+          {loading ? (
+            <div className="dash-loading">Loading recent activity...</div>
+          ) : recentApps.length === 0 ? (
+            <div className="dash-empty">
+              <span className="dash-empty-icon">📭</span>
+              <p>No recent applications.</p>
+              <Link to="/jobs" className="btn btn-primary" style={{marginTop: '10px'}}>Find a Job</Link>
+            </div>
+          ) : (
+            <div className="dash-app-list">
+              {recentApps.map(app => (
+                <div key={app.applicationId} className="dash-app-item">
+                  <div className="dash-app-info">
+                    <strong>{app.jobTitle}</strong>
+                    <span>{app.companyName}</span>
+                  </div>
+                  <span className={`dash-app-status status-${app.status.toLowerCase()}`}>
+                    {app.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
-        <div className="stat-row">
-          <span className="stat-number">3</span>
-          <span className="stat-label">interviews scheduled</span>
-        </div>
-      </section>
 
-      <section className="card dash-interview">
-        <div className="dash-card-title">Interview readiness</div>
-        <div className="stat-row">
-          <span className="stat-number">78</span>
-          <span className="stat-label">avg. mock score</span>
+        {/* Quick Actions */}
+        <div className="dash-section card">
+          <h2 className="dash-section-title" style={{ marginBottom: '16px' }}>Quick Actions</h2>
+          <div className="quick-actions">
+            <Link to="/jobs" className="qa-btn">
+              <span className="qa-icon">💼</span> Browse Open Roles
+            </Link>
+            <Link to="/profile" className="qa-btn">
+              <span className="qa-icon">👤</span> Update Profile
+            </Link>
+            {user?.role === 'RECRUITER' && (
+              <Link to="/jobs/post" className="qa-btn qa-btn-accent">
+                <span className="qa-icon">➕</span> Post a New Job
+              </Link>
+            )}
+            <Link to="/interview" className="qa-btn">
+              <span className="qa-icon">🎙️</span> Practice Interview
+            </Link>
+          </div>
         </div>
-        <p style={{ margin: 0, fontSize: 'var(--fs-caption)' }}>
-          Last session: Medium difficulty, Technical questions.
-        </p>
-      </section>
+      </div>
     </div>
   )
 }

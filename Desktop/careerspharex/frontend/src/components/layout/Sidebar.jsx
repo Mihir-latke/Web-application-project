@@ -1,87 +1,83 @@
-import { NavLink } from 'react-router-dom'
-import LogoMark from '../common/LogoMark'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import './DashboardLayout.css'
+import * as authService from '../../services/authService'
+import LogoMark from '../common/LogoMark'
 
 const CANDIDATE_SECTIONS = [
-  {
-    label: 'Route',
-    items: [
-      { to: '/dashboard', label: 'Dashboard' },
-      { to: '/profile', label: 'Profile' },
-      { to: '/skills', label: 'Skills' },
-    ],
-  },
-  {
-    label: 'Plot',
-    items: [
-      { to: '/careers', label: 'Careers' },
-      { to: '/roadmap', label: 'Learning roadmap' },
-      { to: '/resume', label: 'Resume' },
-    ],
-  },
-  {
-    label: 'Pursue',
-    items: [
-      { to: '/jobs', label: 'Jobs' },
-      { to: '/applications', label: 'My applications' },
-      { to: '/interview', label: 'Interview prep' },
-    ],
-  },
+  { path: '/dashboard', label: 'Dashboard', icon: '◱' },
+  { path: '/jobs', label: 'Job Search', icon: '🔍' },
+  { path: '/applications', label: 'Applications', icon: '📝' },
+  { path: '/profile', label: 'Profile', icon: '👤' },
+  { path: '/careers', label: 'Careers', icon: '🧭' },
+  { path: '/roadmap', label: 'Roadmap', icon: '🗺️' },
+  { path: '/resume', label: 'Resume', icon: '📄' },
+  { path: '/interview', label: 'Interview Prep', icon: '🎙️' }
 ]
 
 const RECRUITER_SECTIONS = [
-  {
-    label: 'Route',
-    items: [
-      { to: '/dashboard', label: 'Dashboard' },
-      { to: '/profile', label: 'Profile' },
-    ],
-  },
-  {
-    label: 'Recruit',
-    items: [
-      { to: '/jobs', label: 'Browse jobs' },
-      { to: '/recruiter/jobs', label: 'My listings' },
-      { to: '/jobs/post', label: 'Post a job' },
-    ],
-  },
+  { path: '/dashboard', label: 'Dashboard', icon: '◱' },
+  { path: '/jobs', label: 'Job Search', icon: '🔍' },
+  { path: '/jobs/post', label: 'Post Job', icon: '➕' },
+  { path: '/jobs/recruiter', label: 'My Listings', icon: '📋' },
+  { path: '/profile', label: 'Profile', icon: '👤' }
 ]
 
-export default function Sidebar() {
-  const { user } = useAuth()
+export default function Sidebar({ isOpen, onClose }) {
+  const { user, logout, token } = useAuth()
+  const navigate = useNavigate()
   const sections = user?.role === 'RECRUITER' ? RECRUITER_SECTIONS : CANDIDATE_SECTIONS
 
+  const handleRoleSwitch = async () => {
+    try {
+      const newRole = user?.role === 'RECRUITER' ? 'USER' : 'RECRUITER'
+      // Requires the backend endpoint PATCH /api/users/me/role
+      await fetch(`http://localhost:8080/api/users/me/role?role=${newRole}`, {
+        method: 'PATCH',
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+      logout()
+      navigate('/login')
+    } catch (err) {
+      console.error("Failed to switch role", err)
+      alert("Error switching role")
+    }
+  }
+
   return (
-    <aside className="sidebar">
-      <div className="sidebar-brand">
-        <LogoMark size={24} />
-        <span>CareerSphereX</span>
+    <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
+      <button className="sidebar-close" onClick={onClose}>×</button>
+      
+      <div className="sidebar-header">
+        <LogoMark />
+        <span className="sidebar-brand">CareerSphereX</span>
       </div>
 
-      {user && (
-        <div className="sidebar-role-badge">
-          {user.role === 'RECRUITER' ? '🏢 Recruiter' : '👤 Candidate'}
-        </div>
-      )}
-
       <nav className="sidebar-nav">
-        {sections.map((section) => (
-          <div className="sidebar-section" key={section.label}>
-            <span className="sidebar-section-label">{section.label}</span>
-            {section.items.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) => `sidebar-link${isActive ? ' is-active' : ''}`}
-              >
-                <span className="sidebar-link-dot" />
-                {item.label}
-              </NavLink>
-            ))}
-          </div>
+        {sections.map(s => (
+          <NavLink 
+            key={s.path} 
+            to={s.path} 
+            className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+            onClick={onClose}
+          >
+            <span className="sidebar-link-icon">{s.icon}</span>
+            {s.label}
+          </NavLink>
         ))}
       </nav>
+
+      <div className="sidebar-footer">
+        <div className="user-role-info">
+          <span>Logged in as:</span>
+          <strong>{user?.role === 'RECRUITER' ? 'Recruiter' : 'Candidate'}</strong>
+        </div>
+        <button onClick={handleRoleSwitch} className="btn btn-ghost btn-sm btn-block" style={{ marginBottom: '8px' }}>
+          Switch to {user?.role === 'RECRUITER' ? 'Candidate' : 'Recruiter'}
+        </button>
+        <button onClick={() => { logout(); onClose(); }} className="btn btn-ghost btn-sm btn-block">
+          Log Out
+        </button>
+      </div>
     </aside>
   )
 }
