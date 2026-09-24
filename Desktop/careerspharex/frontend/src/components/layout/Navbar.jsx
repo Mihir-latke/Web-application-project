@@ -1,8 +1,19 @@
 import { useAuth } from '../../context/AuthContext'
-import './DashboardLayout.css'
+import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
+  const navigate = useNavigate()
+  const [searchTerm, setSearchTerm] = useState('')
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault()
+    if (searchTerm.trim()) {
+      navigate(`/jobs?search=${encodeURIComponent(searchTerm.trim())}`)
+    }
+  }
+
   const initials = (user?.name || 'U')
     .split(' ')
     .map((p) => p[0])
@@ -11,17 +22,36 @@ export default function Navbar() {
     .toUpperCase()
 
   return (
-    <header className="topbar">
-      <div>
-        <span className="eyebrow">Current heading</span>
-        <h2 className="topbar-title">Welcome back{user?.name ? `, ${user.name.split(' ')[0]}` : ''}</h2>
+    <header className="clay-topbar">
+      <div className="topbar-welcome">
+        <h2 className="topbar-greeting">
+          Good morning! 👋
+        </h2>
+        <p className="topbar-subtitle">Here's what's happening with your career today.</p>
       </div>
 
-      <div className="topbar-user">
-        <div className="topbar-avatar">{initials}</div>
-        <div className="topbar-user-meta">
-          <span className="topbar-user-name">{user?.name || 'Guest'}</span>
-          <button className="topbar-logout" onClick={logout}>Sign out</button>
+      <div className="topbar-actions">
+        {/* Floating Search Pill */}
+        <form onSubmit={handleSearchSubmit} className="topbar-search-form">
+          <span className="search-icon">🔍</span>
+          <input 
+            type="text" 
+            placeholder="Search roles, skills, companies..." 
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="topbar-search-input"
+          />
+        </form>
+
+        {/* Circular Notification Bell */}
+        <button className="topbar-icon-btn" title="Notifications">
+          <span className="bell-emoji">🔔</span>
+          <span className="notification-dot" />
+        </button>
+
+        {/* User 3D Avatar */}
+        <div className="topbar-user-profile" onClick={() => navigate('/profile')}>
+          <div className="user-3d-avatar">{initials}</div>
         </div>
       </div>
     </header>

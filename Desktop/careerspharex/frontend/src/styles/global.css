@@ -11,11 +11,6 @@ html, body {
 
 body {
   background: var(--color-chart);
-  background-image:
-    linear-gradient(var(--color-border-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-border-soft) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--fs-body);
@@ -29,9 +24,10 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   margin: 0 0 var(--space-3) 0;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
 }
 
 p {
@@ -40,10 +36,14 @@ p {
 }
 
 a {
+  color: var(--color-route);
+  text-decoration: none;
+  font-weight: 600;
+}
+a:hover {
   color: var(--color-route-strong);
   text-decoration: none;
 }
-a:hover { text-decoration: underline; }
 
 button, input, select, textarea {
   font-family: inherit;
@@ -51,16 +51,15 @@ button, input, select, textarea {
   color: inherit;
 }
 
-/* Visible keyboard focus everywhere, per accessibility floor */
 :focus-visible {
   outline: 2px solid var(--color-route);
   outline-offset: 2px;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-m);
 }
 
 ::selection {
-  background: var(--color-route);
-  color: var(--color-route-ink);
+  background: var(--color-route-light);
+  color: var(--color-route);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,11 +70,13 @@ button, input, select, textarea {
   }
 }
 
-.eyebrow {
+.eyebrow-label {
   font-family: var(--font-body);
   font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-route);
-  font-weight: 600;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
 }

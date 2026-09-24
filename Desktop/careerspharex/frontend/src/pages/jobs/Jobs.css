@@ -3,8 +3,9 @@
 
 /* Hero */
 .jobs-hero {
-  background: linear-gradient(135deg, #0e1420 0%, #161e2e 50%, #1a2035 100%);
-  border: 1px solid var(--color-border);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F3EEFD 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-clay);
   border-radius: var(--radius-l);
   padding: var(--space-7) var(--space-6);
   position: relative;
@@ -49,7 +50,8 @@
   flex-wrap: wrap;
   align-items: center;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-clay);
   border-radius: var(--radius-m);
   padding: var(--space-4);
 }
@@ -58,10 +60,10 @@
   align-items: center;
   gap: var(--space-2);
   flex: 1 1 200px;
-  background: var(--color-chart);
+  background: #FAF7F2;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-s);
-  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-4);
 }
 .filter-icon { font-size: 0.95rem; flex-shrink: 0; }
 .filter-input {
@@ -71,32 +73,33 @@
 .filter-input::placeholder { color: var(--color-ink-faint); }
 .filter-select {
   flex: 0 0 160px;
-  background: var(--color-chart);
+  background: #FAF7F2;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-pill);
   color: var(--color-ink);
   font-size: var(--fs-body);
-  padding: 10px 12px;
+  padding: 10px 14px;
   cursor: pointer;
 }
 .filter-clear {
   background: none; border: 1px solid var(--color-hazard);
-  color: var(--color-hazard-strong); border-radius: var(--radius-s);
-  padding: 8px 14px; font-size: var(--fs-caption); font-weight: 600;
+  color: var(--color-hazard-strong); border-radius: var(--radius-pill);
+  padding: 8px 16px; font-size: var(--fs-caption); font-weight: 700;
   cursor: pointer; white-space: nowrap;
 }
-.filter-clear:hover { background: rgba(193,89,75,0.1); }
+.filter-clear:hover { background: rgba(255, 107, 129, 0.1); }
 
 /* Count */
-.jobs-count { color: var(--color-ink-faint); font-size: var(--fs-caption); }
-.jobs-error { color: var(--color-hazard-strong); background: rgba(193,89,75,0.1); border: 1px solid rgba(193,89,75,0.3); border-radius: var(--radius-s); padding: var(--space-3) var(--space-4); }
+.jobs-count { color: var(--color-ink-faint); font-size: var(--fs-caption); font-weight: 600; }
+.jobs-error { color: var(--color-hazard-strong); background: rgba(255, 107, 129, 0.1); border: 1px solid rgba(255, 107, 129, 0.3); border-radius: var(--radius-s); padding: var(--space-3) var(--space-4); }
 
 /* Skeleton */
 .jobs-skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-4); }
 .job-card-skeleton {
   height: 220px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-clay);
   border-radius: var(--radius-l);
   animation: shimmer 1.5s infinite;
 }
@@ -111,6 +114,7 @@
   background: var(--color-surface);
   border: 1px dashed var(--color-border);
   border-radius: var(--radius-l);
+  box-shadow: var(--shadow-clay);
 }
 .jobs-empty-icon { font-size: 3rem; margin-bottom: var(--space-4); }
 .jobs-empty-state h3 { font-size: 1.2rem; margin: 0 0 var(--space-2); }
@@ -127,19 +131,18 @@
 .job-card {
   display: flex; flex-direction: column; gap: var(--space-4);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--radius-l);
   padding: var(--space-5);
+  box-shadow: var(--shadow-clay);
   text-decoration: none; color: inherit;
-  transition: border-color var(--dur-fast) var(--ease-chart),
-              transform var(--dur-fast) var(--ease-chart),
-              box-shadow var(--dur-fast) var(--ease-chart);
+  transition: all var(--dur-fast);
   position: relative;
 }
 .job-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-clay-lg);
   border-color: var(--color-route);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
 }
 
 .job-card-header { display: flex; align-items: flex-start; gap: var(--space-3); }
