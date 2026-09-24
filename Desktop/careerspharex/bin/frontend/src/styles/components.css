@@ -1,0 +1,119 @@
+@import './variables.css';
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 12px 20px;
+  border-radius: var(--radius-s);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: var(--fs-body);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-chart),
+              background var(--dur-fast) var(--ease-chart),
+              border-color var(--dur-fast) var(--ease-chart);
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: var(--color-route);
+  color: var(--color-route-ink);
+}
+.btn-primary:hover:not(:disabled) { background: var(--color-route-strong); }
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-ink);
+}
+.btn-ghost:hover:not(:disabled) { border-color: var(--color-route); color: var(--color-route-strong); }
+
+.btn-block { width: 100%; }
+
+/* ---------- Input ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.field-label {
+  font-size: var(--fs-caption);
+  color: var(--color-ink-muted);
+  font-weight: 500;
+}
+
+.field-input {
+  background: var(--color-chart);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  padding: 12px 14px;
+  color: var(--color-ink);
+  transition: border-color var(--dur-fast) var(--ease-chart);
+}
+.field-input::placeholder { color: var(--color-ink-faint); }
+.field-input:focus {
+  border-color: var(--color-route);
+  outline: none;
+}
+.field-error {
+  font-size: var(--fs-caption);
+  color: var(--color-hazard-strong);
+}
+
+select.field-input {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-ink-faint) 50%),
+                     linear-gradient(135deg, var(--color-ink-faint) 50%, transparent 50%);
+  background-position: calc(100% - 18px) center, calc(100% - 13px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+select.field-input option {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-l);
+  padding: var(--space-5);
+}
+
+/* ---------- Waypoint route rule (signature element) ---------- */
+.route-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-5) 0;
+  color: var(--color-ink-faint);
+  font-size: var(--fs-caption);
+}
+.route-rule::before,
+.route-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-image: linear-gradient(90deg, var(--color-border) 40%, transparent 40%);
+  background-size: 6px 1px;
+}
+
+.waypoint-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-route);
+  box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.18);
+  flex-shrink: 0;
+}
+.waypoint-dot.is-complete { background: var(--color-waypoint); box-shadow: 0 0 0 3px rgba(76, 156, 130, 0.18); }
+.waypoint-dot.is-pending { background: var(--color-ink-faint); box-shadow: none; }

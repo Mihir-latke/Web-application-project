@@ -1,0 +1,71 @@
+/*
+  CareerSphereX design tokens.
+  Direction: a "career cartography" identity — the product plots a route
+  through skills, roles and milestones like a chart plots a coastline.
+  Ink-navy chart background, brass plotting-line accent, pine waypoint
+  green for completed ground. Fraunces (a chart title face) for headings,
+  Space Grotesk (a technical, slightly mechanical grotesk) for UI and data.
+*/
+
+:root {
+  /* Surfaces */
+  --color-chart:        #0E1420;   /* deepest background, "open water" */
+  --color-surface:      #161E2E;   /* card / panel surface */
+  --color-surface-raised:#1C2740;  /* hover / raised surface */
+  --color-border:       #2B3654;   /* hairline chart-grid border */
+  --color-border-soft:  #212B44;
+
+  /* Ink / text */
+  --color-ink:          #EDE9DE;   /* warm parchment-white text */
+  --color-ink-muted:    #9CA6C2;   /* secondary text, "faded ink" */
+  --color-ink-faint:    #6B7594;   /* tertiary / captions */
+
+  /* Route (primary accent) — brass plotting line */
+  --color-route:        #C9A24B;
+  --color-route-strong: #E0BB68;
+  --color-route-ink:    #17140A;   /* text on route */
+
+  /* Waypoint (secondary accent) — charted / completed ground */
+  --color-waypoint:       #4C9C82;
+  --color-waypoint-strong:#63B79A;
+
+  /* Signal colors, kept in the chart-ink family */
+  --color-caution:      #D9A441;
+  --color-hazard:       #C1594B;
+  --color-hazard-strong:#D97563;
+
+  /* Typography */
+  --font-display: 'Fraunces', 'Iowan Old Style', serif;
+  --font-body: 'Space Grotesk', 'Segoe UI', sans-serif;
+
+  --fs-display-xl: clamp(2.25rem, 1.7rem + 2vw, 3.5rem);
+  --fs-display-l:  clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  --fs-display-m:  1.5rem;
+  --fs-body-l:     1.0625rem;
+  --fs-body:       0.9375rem;
+  --fs-caption:    0.8125rem;
+  --fs-micro:      0.6875rem;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Shape */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+
+  /* Motion */
+  --ease-chart: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+
+  /* Sidebar */
+  --sidebar-width: 248px;
+}

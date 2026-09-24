@@ -1,0 +1,35 @@
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4) var(--space-5);
+}
+@media (max-width: 760px) {
+  .profile-grid { grid-template-columns: 1fr; }
+}
+
+.profile-grid .field-full { grid-column: 1 / -1; }
+
+.profile-textarea {
+  background: var(--color-chart);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  padding: 12px 14px;
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: inherit;
+  resize: vertical;
+  min-height: 90px;
+}
+.profile-textarea:focus { border-color: var(--color-route); outline: none; }
+
+.profile-save-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.profile-saved-msg {
+  color: var(--color-waypoint-strong);
+  font-size: var(--fs-caption);
+}
