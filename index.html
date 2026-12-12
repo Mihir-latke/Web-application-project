@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beginner HTML portfolio page showcasing skills and projects.">
+  <title>Alex Morgan | Portfolio</title>
+  <style>
+    :root { --navy:#14213d; --blue:#2563eb; --pale:#eff6ff; --ink:#263247; --muted:#64748b; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Arial, sans-serif; color:var(--ink); background:#f8fafc; line-height:1.6; }
+    .container { width:min(1000px, 90%); margin:auto; }
+    header { background:var(--navy); color:white; padding:22px 0; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    header h1 { margin:0; font-size:1.5rem; }
+    nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; }
+    nav a { color:white; text-decoration:none; font-weight:bold; }
+    nav a:hover { color:#bfdbfe; }
+    .hero { display:flex; align-items:center; gap:36px; padding:58px 0; }
+    .hero img { width:170px; height:170px; border-radius:50%; border:5px solid white; box-shadow:0 5px 20px #0f172a22; }
+    .hero h2 { margin:0 0 8px; color:var(--navy); font-size:2.2rem; }
+    .hero p { margin:0; color:var(--muted); }
+    section { padding:28px 0; }
+    section h2 { color:var(--navy); margin:0 0 14px; font-size:1.6rem; }
+    .panel { background:white; border-radius:14px; padding:24px; box-shadow:0 4px 18px #0f172a0b; }
+    .skills { display:flex; flex-wrap:wrap; gap:10px; padding-left:20px; }
+    .skills li { background:var(--pale); color:#1d4ed8; padding:7px 13px; border-radius:20px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    article { background:white; padding:20px; border-radius:14px; border-top:4px solid var(--blue); box-shadow:0 4px 18px #0f172a0b; }
+    article h3 { margin:0 0 8px; color:var(--navy); }
+    article p { margin:0; color:var(--muted); }
+    form { display:grid; gap:12px; max-width:620px; }
+    label { font-weight:bold; }
+    input, textarea { width:100%; padding:11px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; }
+    textarea { min-height:110px; resize:vertical; }
+    button { width:max-content; background:var(--blue); color:white; border:0; padding:11px 20px; border-radius:8px; font-weight:bold; cursor:pointer; }
+    button:hover { background:#1d4ed8; }
+    footer { margin-top:36px; background:var(--navy); color:#e2e8f0; text-align:center; padding:18px; }
+    @media (max-width:700px) { .hero { flex-direction:column; text-align:center; } .cards { grid-template-columns:1fr; } .topbar { justify-content:center; } nav ul { justify-content:center; flex-wrap:wrap; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <h1>Alex Morgan</h1>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Introduction">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23dbeafe'/%3E%3Ccircle cx='100' cy='75' r='38' fill='%2360a5fa'/%3E%3Cpath d='M28 200c8-48 35-72 72-72s64 24 72 72' fill='%232563eb'/%3E%3C/svg%3E" alt="Illustrated profile avatar of Alex Morgan">
+      <div>
+        <h2>Hello, I'm Alex!</h2>
+        <p>Beginner web developer learning to build useful and accessible websites.</p>
+      </div>
+    </section>
+
+    <section id="about" class="panel">
+      <h2>About Me</h2>
+      <p>I enjoy solving problems, learning new technologies, and turning ideas into simple web experiences. I am currently building my foundation in HTML, CSS, and JavaScript.</p>
+    </section>
+
+    <section id="skills" class="panel">
+      <h2>My Skills</h2>
+      <ul class="skills">
+        <li>HTML5</li><li>CSS3</li><li>JavaScript Basics</li><li>Responsive Design</li><li>Teamwork</li><li>Problem Solving</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div class="cards">
+        <article><h3>Personal Portfolio</h3><p>A responsive page introducing my background, skills, and work.</p></article>
+        <article><h3>Task Planner</h3><p>A simple task-list concept for organizing daily activities.</p></article>
+        <article><h3>Campus Event Page</h3><p>An information page for sharing upcoming student events.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="panel">
+      <h2>Contact Me</h2>
+      <form action="#" method="get">
+        <div><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" required></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+        <div><label for="message">Message</label><textarea id="message" name="message" placeholder="Write your message..." required></textarea></div>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer><p>&copy; 2026 Alex Morgan. Created with HTML and CSS.</p></footer>
+</body>
+</html>
