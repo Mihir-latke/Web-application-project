@@ -1,0 +1,76 @@
+/* Week 2: External stylesheet for the responsive portfolio */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy: #14213d;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --pale: #eff6ff;
+  --ink: #263247;
+  --muted: #64748b;
+  --surface: #ffffff;
+  --page: #f4f7fc;
+  --border: #dbe4f0;
+  --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  line-height: 1.7;
+}
+a { transition: color .2s ease, background-color .2s ease, transform .2s ease; }
+.container { width: min(1000px, 90%); margin-inline: auto; }
+header { background: var(--navy); color: #fff; padding: 20px 0; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 22px; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 1.55rem; letter-spacing: -.04em; }
+nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+nav a { color: #fff; text-decoration: none; font-weight: 600; }
+nav a:hover, nav a:focus-visible { color: #93c5fd; text-decoration: underline; text-underline-offset: 5px; }
+.hero { display: flex; align-items: center; gap: 36px; padding: 58px 0; }
+.hero img { flex: 0 0 auto; width: 170px; height: 170px; border-radius: 50%; border: 5px solid #fff; box-shadow: var(--shadow); }
+.hero h2 { margin: 0 0 8px; color: var(--navy); font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; }
+.hero p { margin: 0; color: var(--muted); }
+section { padding: 28px 0; scroll-margin-top: 20px; }
+section h2 { color: var(--navy); margin: 0 0 14px; font-size: 1.65rem; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.skills { display: flex; flex-wrap: wrap; gap: 10px; padding-left: 20px; margin-bottom: 0; }
+.skills li { background: var(--pale); color: #1d4ed8; padding: 7px 14px; border-radius: 999px; font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+article { min-width: 0; background: var(--surface); padding: 22px; border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: 14px; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
+article:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(15, 23, 42, .13); }
+article h3 { margin: 0 0 8px; color: var(--navy); }
+article p { margin: 0; color: var(--muted); }
+form { display: grid; gap: 14px; max-width: 620px; }
+label { display: block; margin-bottom: 5px; font-weight: 700; }
+input, textarea { display: block; width: 100%; padding: 12px 13px; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; background: #fff; }
+input:focus, textarea:focus { outline: 3px solid #bfdbfe; border-color: var(--blue); }
+textarea { min-height: 115px; resize: vertical; }
+button { width: max-content; background: var(--blue); color: #fff; border: 0; padding: 12px 21px; border-radius: 9px; font: inherit; font-weight: 700; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+button:hover, button:focus-visible { background: var(--blue-dark); transform: translateY(-2px); }
+footer { margin-top: 36px; background: var(--navy); color: #e2e8f0; text-align: center; padding: 20px; }
+footer p { margin: 0; }
+
+/* Tablet and phone layout */
+@media (max-width: 700px) {
+  .container { width: min(100% - 32px, 560px); }
+  .topbar { justify-content: center; text-align: center; }
+  nav ul { justify-content: center; flex-wrap: wrap; gap: 10px 18px; }
+  .hero { flex-direction: column; text-align: center; gap: 18px; padding: 38px 0; }
+  .hero img { width: 140px; height: 140px; }
+  .panel { padding: 20px; }
+  .cards { grid-template-columns: 1fr; gap: 14px; }
+  button { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .container { width: calc(100% - 24px); }
+  header h1 { font-size: 1.35rem; }
+  nav ul { gap: 8px 12px; }
+  nav a { font-size: .9rem; }
+  .panel { padding: 16px; }
+}
